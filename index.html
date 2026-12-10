@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de Hallacas · @luzydev</title>
+  <meta name="description" content="Dime cuántos son y te digo cuántas hallacas hacer y qué comprar: harina, hojas, guiso y todo lo demás. Para que no falte ni sobre en la cena del 24.">
+  <meta property="og:title" content="Calculadora de Hallacas 🎄">
+  <meta property="og:description" content="Dime cuántos son y te digo cuántas hallacas hacer y qué comprar.">
+  <meta name="theme-color" content="#2E6B3A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='14' width='44' height='36' rx='6' fill='%232E6B3A'/%3E%3Cpath d='M10 32h44M32 14v36' stroke='%23E9D8A6' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="luces" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <span class="nieve" aria-hidden="true">❄</span>
+    <span class="nieve" aria-hidden="true">❄</span>
+    <span class="nieve" aria-hidden="true">❄</span>
+    <span class="nieve" aria-hidden="true">❄</span>
+    <span class="nieve" aria-hidden="true">❄</span>
+    <div class="hero__inner">
+      <svg class="hero__icon" viewBox="0 0 120 96" aria-hidden="true">
+        <rect x="8" y="10" width="104" height="76" rx="12" fill="#3E8A4C"/>
+        <rect x="18" y="20" width="84" height="56" rx="8" fill="#2E6B3A"/>
+        <path d="M26 30 L50 30 M26 66 L44 66 M76 30 L94 30 M80 66 L94 66" stroke="#4E9B5C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M8 48 H112 M60 10 V86" stroke="#E9D8A6" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="60" cy="48" r="6" fill="#E9D8A6"/>
+      </svg>
+      <h1>Calculadora de Hallacas</h1>
+      <p class="hero__sub">Dime cuántos son y te digo cuántas hacer y qué comprar. Para que no falte ni sobre en la cena del 24 🎄</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="titulo-datos">
+      <h2 id="titulo-datos">¿Cuántos van a comer?</h2>
+
+      <form id="form" class="form" novalidate>
+        <div class="form__fila">
+          <div class="field">
+            <label for="adultos">Adultos</label>
+            <div class="stepper">
+              <button type="button" class="stepper__btn" data-target="adultos" data-step="-1" aria-label="Quitar un adulto">−</button>
+              <input id="adultos" name="adultos" type="number" inputmode="numeric" min="1" max="500" value="8">
+              <button type="button" class="stepper__btn" data-target="adultos" data-step="1" aria-label="Agregar un adulto">+</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ninos">Niños</label>
+            <div class="stepper">
+              <button type="button" class="stepper__btn" data-target="ninos" data-step="-1" aria-label="Quitar un niño">−</button>
+              <input id="ninos" name="ninos" type="number" inputmode="numeric" min="0" max="500" value="4" aria-describedby="hint-ninos">
+              <button type="button" class="stepper__btn" data-target="ninos" data-step="1" aria-label="Agregar un niño">+</button>
+            </div>
+            <p class="hint" id="hint-ninos">Hasta unos 12 años.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="nino">Un niño come…</label>
+          <select id="nino" name="nino" class="select" aria-describedby="hint-nino">
+            <option value="0.5" selected>La mitad de un adulto</option>
+            <option value="0.75">Tres cuartos de un adulto</option>
+            <option value="1">Igual que un adulto</option>
+          </select>
+          <p class="hint" id="hint-nino">Regla de la casa: medio adulto. Si tus sobrinos comen como grandes, cámbialo.</p>
+        </div>
+
+        <div class="form__fila">
+          <div class="field">
+            <label for="porAdulto">Hallacas por adulto</label>
+            <div class="stepper">
+              <button type="button" class="stepper__btn" data-target="porAdulto" data-step="-1" aria-label="Una hallaca menos por adulto">−</button>
+              <input id="porAdulto" name="porAdulto" type="number" inputmode="numeric" min="1" max="10" value="2" aria-describedby="hint-porAdulto">
+              <button type="button" class="stepper__btn" data-target="porAdulto" data-step="1" aria-label="Una hallaca más por adulto">+</button>
+            </div>
+            <p class="hint" id="hint-porAdulto">Piensa en la cena del 24 y en la del 31.</p>
+          </div>
+
+          <div class="field">
+            <label for="extra">Extra para regalar o congelar</label>
+            <div class="stepper">
+              <button type="button" class="stepper__btn" data-target="extra" data-step="-5" aria-label="Cinco hallacas menos de extra">−</button>
+              <input id="extra" name="extra" type="number" inputmode="numeric" min="0" max="500" value="10">
+              <button type="button" class="stepper__btn" data-target="extra" data-step="5" aria-label="Cinco hallacas más de extra">+</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="card card--resultado" aria-labelledby="titulo-resultado">
+      <h2 id="titulo-resultado" class="sr-only">Resultado</h2>
+      <p class="total" aria-live="polite">
+        <span class="total__etiqueta">Hay que hacer</span>
+        <span id="total" class="total__numero">30</span>
+        <span class="total__texto">hallacas</span>
+      </p>
+      <p id="resumen" class="total__resumen"></p>
+      <p class="tip">✨ Si las haces el fin de semana antes, congélalas y sácalas la noche del 23: el 24 solo es calentar y servir.</p>
+
+      <h3 class="lista__titulo">Lista de compras</h3>
+      <p class="hint">Ordenada por pasillo. Marca lo que ya compraste: se guarda aunque cierres la página.
+        <button id="limpiar" class="link" type="button">Desmarcar todo</button>
+      </p>
+      <div id="lista" class="lista"></div>
+
+      <div class="acciones">
+        <button id="compartir" class="btn btn--primario" type="button">Compartir por WhatsApp</button>
+        <button id="copiar" class="btn btn--secundario" type="button">Copiar lista</button>
+        <button id="imprimir" class="btn btn--secundario" type="button">Imprimir lista</button>
+      </div>
+      <p id="aviso" class="aviso" role="status"></p>
+    </section>
+
+    <section class="card">
+      <details id="personalizar">
+        <summary>Ajusta la receta de tu familia</summary>
+        <p class="hint">Receta para 50 hallacas. Lo que cambies se guarda en este navegador.</p>
+        <div id="receta" class="receta"></div>
+        <button id="restaurar" class="btn btn--secundario" type="button">Volver a la receta original</button>
+      </details>
+    </section>
+
+    <p class="nota">Las cantidades son aproximadas y parten de una receta caraqueña de referencia. Cada familia tiene su receta: ajústala arriba.</p>
+  </main>
+
+  <footer class="footer">
+    <p>Hecho con cariño por <a href="https://www.youtube.com/@luzydev">@luzydev</a> · Donde lo difícil se vuelve lógico</p>
+    <p><a href="https://github.com/luzydev/calculadora-hallacas">Ver el código en GitHub</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
