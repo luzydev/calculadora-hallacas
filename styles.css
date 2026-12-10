@@ -563,6 +563,11 @@ details summary {
 
 .footer p { margin: 4px 0; }
 
+.footer__apoyo a {
+  color: var(--morado);
+  font-weight: 700;
+}
+
 @media (max-width: 640px) {
   .hero__inner { flex-direction: column; text-align: center; gap: 20px; }
   .hero__hallaca { width: 148px; transform: rotate(-2deg); }

@@ -6,6 +6,8 @@ Una página web hecha solo con HTML, CSS y JavaScript. No necesita instalar nada
 
 👉 **Pruébala aquí:** https://luzydev.github.io/calculadora-hallacas/
 
+☕ **¿Te sirvió? Invítame un café:** https://ko-fi.com/luzydev
+
 ## Qué hace
 
 - Calcula cuántas hallacas hacer según los adultos, los niños, cuántas come cada adulto y cuántas quieres de extra para regalar o congelar.

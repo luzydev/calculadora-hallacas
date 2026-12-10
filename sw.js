@@ -2,7 +2,7 @@
 // Al instalar la app, guarda los archivos para usarla sin internet.
 // Si cambias los archivos de la página, sube la VERSIÓN (v1 → v2)
 // para que los teléfonos descarguen la nueva.
-const VERSION = 'hallacas-v4';
+const VERSION = 'hallacas-v5';
 const ARCHIVOS = [
   './',
   'index.html',
