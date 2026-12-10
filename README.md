@@ -15,7 +15,7 @@ Una página web hecha solo con HTML, CSS y JavaScript. No necesita instalar nada
 - Comparte la lista por WhatsApp, la copia con un toque o **la imprime** para llevarla al mercado.
 - Guarda en el link lo que escribiste: si compartes la página, la otra persona ve tus mismos números.
 - Te deja ajustar la receta de tu familia y **agregar ingredientes nuevos** con su cantidad, unidad y pasillo. Lo que cambies se guarda en tu navegador.
-- Chispa y Kimi te reciben con gorro de Navidad en el encabezado. 🎄
+- Una hallaca con gorro de Navidad te recibe en el encabezado. 🎄
 - Se puede **instalar como app** en el teléfono (Android y iPhone) y usarla sin internet, porque guarda los archivos en el teléfono.
 
 ## ¿Y los niños?
@@ -45,7 +45,7 @@ Toda la lógica está en `app.js`, separada en dos partes:
 | `index.html` | La estructura de la página |
 | `styles.css` | Los colores y el diseño navideño |
 | `app.js` | Los ingredientes, la receta y los cálculos |
-| `chispa-navidad.png` | Chispa y Kimi con gorro de Navidad, del encabezado |
+| `hallaca-navidad.png` | La hallaca con gorro de Navidad, del encabezado y de la vista previa al compartir |
 
 ## Cómo abrirla en tu computadora
 
