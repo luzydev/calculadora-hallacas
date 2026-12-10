@@ -563,6 +563,13 @@ if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', iniciarPagina);
 }
 
+// PWA: registra el service worker para instalar la app y usarla sin internet.
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
 // Permite probar la lógica con Node.js sin abrir la página.
 if (typeof module !== 'undefined') {
   module.exports = {

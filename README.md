@@ -16,6 +16,7 @@ Una página web hecha solo con HTML, CSS y JavaScript. No necesita instalar nada
 - Guarda en el link lo que escribiste: si compartes la página, la otra persona ve tus mismos números.
 - Te deja ajustar la receta de tu familia y **agregar ingredientes nuevos** con su cantidad, unidad y pasillo. Lo que cambies se guarda en tu navegador.
 - Chispa y Kimi te reciben con gorro de Navidad en el encabezado. 🎄
+- Se puede **instalar como app** en el teléfono (Android y iPhone) y usarla sin internet, porque guarda los archivos en el teléfono.
 
 ## ¿Y los niños?
 
