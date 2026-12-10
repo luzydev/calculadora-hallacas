@@ -14,7 +14,8 @@ Una página web hecha solo con HTML, CSS y JavaScript. No necesita instalar nada
 - Te deja marcar lo que ya compraste, y **las marcas se guardan** aunque cierres la página.
 - Comparte la lista por WhatsApp, la copia con un toque o **la imprime** para llevarla al mercado.
 - Guarda en el link lo que escribiste: si compartes la página, la otra persona ve tus mismos números.
-- Te deja ajustar la receta de tu familia. Lo que cambies se guarda en tu navegador.
+- Te deja ajustar la receta de tu familia y **agregar ingredientes nuevos** con su cantidad, unidad y pasillo. Lo que cambies se guarda en tu navegador.
+- Chispa y Kimi te reciben con gorro de Navidad en el encabezado. 🎄
 
 ## ¿Y los niños?
 
@@ -43,6 +44,7 @@ Toda la lógica está en `app.js`, separada en dos partes:
 | `index.html` | La estructura de la página |
 | `styles.css` | Los colores y el diseño navideño |
 | `app.js` | Los ingredientes, la receta y los cálculos |
+| `chispa-navidad.png` | Chispa y Kimi con gorro de Navidad, del encabezado |
 
 ## Cómo abrirla en tu computadora
 

@@ -18,6 +18,7 @@
 
 const CLAVE_RECETA = 'calculadora-hallacas:receta';
 const CLAVE_MARCADOS = 'calculadora-hallacas:marcados';
+const CLAVE_INGREDIENTES = 'calculadora-hallacas:ingredientes';
 const RINDE = 50; // la receta base rinde 50 hallacas
 const PARTES_NINO = ['0.5', '0.75', '1'];
 
@@ -136,11 +137,31 @@ function contarGente({ adultos, ninos, comeNino, porAdulto, extra }) {
   };
 }
 
-// Receta original + lo que la familia cambió.
-// Los cambios se guardan como { "ingrediente": cantidad }.
-function recetaConCambios(cambios) {
+// Convierte un nombre en un id corto y único para un ingrediente nuevo:
+// "Uvas pasas" → "uvas-pasas". Si ya existe, agrega -2, -3...
+function crearIdIngrediente(nombre, existentes) {
+  const base = nombre
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'ingrediente';
+  let id = base;
+  let n = 2;
+  while (existentes.includes(id)) {
+    id = `${base}-${n}`;
+    n += 1;
+  }
+  return id;
+}
+
+// Receta original + ingredientes nuevos + lo que la familia cambió.
+// Los cambios se guardan como { "ingrediente": cantidad } y los
+// ingredientes nuevos como { "id": { nombre, pasillo, unidad, cantidad } }.
+function recetaConCambios(cambios, extras = {}) {
+  const base = { ...RECETA_ORIGINAL };
+  Object.entries(extras).forEach(([id, extra]) => { base[id] = extra.cantidad; });
   const receta = {};
-  Object.entries(RECETA_ORIGINAL).forEach(([id, cantidad]) => {
+  Object.entries(base).forEach(([id, cantidad]) => {
     const valor = Number(cambios[id]);
     const valido = Object.prototype.hasOwnProperty.call(cambios, id) && Number.isFinite(valor) && valor >= 0;
     receta[id] = valido ? valor : cantidad;
@@ -150,13 +171,14 @@ function recetaConCambios(cambios) {
 
 // Calcula la cena: cuántas hallacas y la lista de compras.
 // datos = { adultos, ninos, comeNino, porAdulto, extra }
-function calcularHallacas(datos, receta) {
+// ingredientes = el mapa de ingredientes a usar (base + los nuevos).
+function calcularHallacas(datos, receta, ingredientes = INGREDIENTES) {
   const gente = contarGente(datos);
   const veces = gente.hallacas / RINDE;
 
-  const lista = Object.keys(INGREDIENTES)
+  const lista = Object.keys(ingredientes)
     .map((id) => {
-      const info = INGREDIENTES[id];
+      const info = ingredientes[id];
       const base = receta[id];
       if (!base) return null;
       let cantidad = base * veces;
@@ -278,7 +300,17 @@ function iniciarPagina() {
   }
 
   let cambios = leerJSON(CLAVE_RECETA, {});
+  let extras = leerJSON(CLAVE_INGREDIENTES, {});
   const marcados = new Set(leerJSON(CLAVE_MARCADOS, []));
+
+  // Ingredientes base + los que agregó la familia.
+  function ingredientesActivos() {
+    const activos = { ...INGREDIENTES };
+    Object.entries(extras).forEach(([id, extra]) => {
+      activos[id] = { nombre: extra.nombre, pasillo: extra.pasillo, unidad: extra.unidad };
+    });
+    return activos;
+  }
 
   // --- Valores del formulario (también se pueden leer de la URL) ---
   const parametros = new URLSearchParams(window.location.search);
@@ -324,7 +356,7 @@ function iniciarPagina() {
   // --- Pintar resultados ---
   function pintar() {
     const datos = leerDatos();
-    const resultado = calcularHallacas(datos, recetaConCambios(cambios));
+    const resultado = calcularHallacas(datos, recetaConCambios(cambios, extras), ingredientesActivos());
 
     totalEl.textContent = numero.format(resultado.gente.hallacas);
     resumenEl.textContent = textoResumen(datos, resultado.gente);
@@ -377,18 +409,34 @@ function iniciarPagina() {
 
   // --- Receta editable ---
   function pintarReceta() {
-    const receta = recetaConCambios(cambios);
+    const receta = recetaConCambios(cambios, extras);
+    const ingredientes = ingredientesActivos();
     recetaEl.innerHTML = `
       <div class="grupo">
         <h4>Hallacas <span class="grupo__base">· para ${RINDE} hallacas</span></h4>
         ${Object.entries(receta).map(([id, cantidad]) => `
           <div class="receta__fila">
-            <label for="receta-${id}">${INGREDIENTES[id].nombre}</label>
+            <label for="receta-${id}">${ingredientes[id].nombre}</label>
             <input id="receta-${id}" data-clave="${id}" type="number" min="0" step="any" value="${cantidad}">
-            <span class="receta__unidad">${INGREDIENTES[id].unidad}</span>
+            <span class="receta__unidad">${ingredientes[id].unidad}</span>
+            ${extras[id] ? `<button class="receta__quitar" type="button" data-quitar="${id}" aria-label="Quitar ${ingredientes[id].nombre} de la receta">✕</button>` : ''}
           </div>`).join('')}
       </div>`;
   }
+
+  // Quitar un ingrediente que agregó la familia.
+  recetaEl.addEventListener('click', (evento) => {
+    const id = evento.target.dataset.quitar;
+    if (!id || !extras[id]) return;
+    const nombre = extras[id].nombre;
+    delete extras[id];
+    delete cambios[id];
+    guardarJSON(CLAVE_INGREDIENTES, extras);
+    guardarJSON(CLAVE_RECETA, cambios);
+    pintarReceta();
+    pintar();
+    mostrarAviso(`Se quitó ${nombre} de la receta`);
+  });
 
   recetaEl.addEventListener('input', (evento) => {
     const clave = evento.target.dataset.clave;
@@ -406,6 +454,48 @@ function iniciarPagina() {
     pintarReceta();
     pintar();
     mostrarAviso('Receta original restaurada');
+  });
+
+  // --- Agregar un ingrediente nuevo a la receta ---
+  const avisoAgregarEl = document.getElementById('aviso-agregar');
+  let temporizadorAgregar;
+  function mostrarAvisoAgregar(texto) {
+    avisoAgregarEl.textContent = texto;
+    clearTimeout(temporizadorAgregar);
+    temporizadorAgregar = setTimeout(() => { avisoAgregarEl.textContent = ''; }, 2500);
+  }
+
+  document.getElementById('agregar').addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const nombreEl = document.getElementById('nuevo-nombre');
+    const cantidadEl = document.getElementById('nuevo-cantidad');
+    const unidadEl = document.getElementById('nuevo-unidad');
+    const pasilloEl = document.getElementById('nuevo-pasillo');
+
+    const nombre = nombreEl.value.trim();
+    const cantidad = Number(cantidadEl.value);
+    if (!nombre) {
+      mostrarAvisoAgregar('Escribe el nombre del ingrediente');
+      nombreEl.focus();
+      return;
+    }
+    if (!Number.isFinite(cantidad) || cantidad <= 0) {
+      mostrarAvisoAgregar('Escribe la cantidad para 50 hallacas');
+      cantidadEl.focus();
+      return;
+    }
+
+    const id = crearIdIngrediente(nombre, Object.keys(ingredientesActivos()));
+    extras = {
+      ...extras,
+      [id]: { nombre, cantidad, unidad: unidadEl.value, pasillo: pasilloEl.value },
+    };
+    guardarJSON(CLAVE_INGREDIENTES, extras);
+    nombreEl.value = '';
+    cantidadEl.value = '';
+    pintarReceta();
+    pintar();
+    mostrarAvisoAgregar(`¡${nombre} agregado a la receta!`);
   });
 
   // --- Formulario ---
@@ -477,6 +567,7 @@ if (typeof document !== 'undefined') {
 if (typeof module !== 'undefined') {
   module.exports = {
     calcularHallacas, contarGente, recetaConCambios, formatear, limitar,
-    textoParaCompartir, textoResumen, RECETA_ORIGINAL, INGREDIENTES, PASILLOS,
+    crearIdIngrediente, textoParaCompartir, textoResumen,
+    RECETA_ORIGINAL, INGREDIENTES, PASILLOS,
   };
 }
