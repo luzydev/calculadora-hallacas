@@ -171,9 +171,17 @@ a:hover { color: var(--hoja-clara); }
   border-radius: 20px;
   box-shadow: var(--sombra);
   padding: 24px;
+  position: relative;
 }
 
 .card--resultado { border-top: 4px solid var(--dorado); }
+
+/* Luces navideñas sobre el borde dorado de cada tarjeta */
+.luces--tarjeta { top: -6px; left: 14px; right: 14px; height: 18px; }
+
+.luces--tarjeta span { width: 10px; height: 10px; top: 2px; }
+
+.luces--tarjeta span:nth-child(3n) { top: 7px; }
 
 .card h2 { font-size: 1.4rem; margin-bottom: 16px; }
 
@@ -331,32 +339,10 @@ summary:focus-visible {
   color: var(--rojo);
 }
 
-/* El número lleva su gorrito de Navidad */
-.total__numero-wrap {
-  position: relative;
-  display: inline-block;
-  font-size: clamp(3.5rem, 14vw, 5rem);
-  line-height: 1;
-  margin-top: 20px;
-}
-
 .total__texto {
   font-family: "Fraunces", Georgia, serif;
   font-size: 1.6rem;
   font-weight: 700;
-  margin-top: 20px;
-}
-
-.total__gorro {
-  position: absolute;
-  top: -0.16em;
-  left: -0.1em;
-  width: 0.58em;
-  height: auto;
-  transform: rotate(-14deg);
-  z-index: 1;
-  pointer-events: none;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
 }
 
 .total__resumen {

@@ -34,7 +34,7 @@
     <div class="hero__inner">
       <div class="hero__texto">
         <h1>Calculadora de Hallacas</h1>
-        <p class="hero__sub">Dime cuántos son y te digo cuántas hacer y qué comprar. Para que no falte ni sobre en la cena del 24 🎄 y 31</p>
+        <p class="hero__sub">Dime cuántos son y te digo cuántas hacer y qué comprar. Para que no falte ni sobre en la cena del 24 y 31 🎄</p>
       </div>
       <figure class="hero__chispa">
         <img src="chispa-navidad.png" alt="Chispa, la robot de Luzydev, con gorro de Navidad, y Kimi con su gorrito" width="479" height="560">
@@ -44,6 +44,10 @@
 
   <main class="container">
     <section class="card" aria-labelledby="titulo-datos">
+      <div class="luces luces--tarjeta" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
       <h2 id="titulo-datos">¿Cuántos van a comer?</h2>
 
       <form id="form" class="form" novalidate>
@@ -102,17 +106,14 @@
     </section>
 
     <section class="card card--resultado" aria-labelledby="titulo-resultado">
+      <div class="luces luces--tarjeta" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
       <h2 id="titulo-resultado" class="sr-only">Resultado</h2>
       <p class="total" aria-live="polite">
         <span class="total__etiqueta">Hay que hacer</span>
-        <span class="total__numero-wrap">
-          <svg class="total__gorro" viewBox="0 0 120 90" aria-hidden="true">
-            <path d="M16 78 C22 34 54 12 92 20 C102 22 106 30 100 38 C88 30 76 36 68 50 C62 60 58 72 56 78 Z" fill="#C0392B" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
-            <rect x="8" y="70" width="60" height="16" rx="8" fill="#FFFFFF"/>
-            <circle cx="99" cy="30" r="11" fill="#FFFFFF"/>
-          </svg>
-          <span id="total" class="total__numero">30</span>
-        </span>
+        <span id="total" class="total__numero">30</span>
         <span class="total__texto">hallacas</span>
       </p>
       <p id="resumen" class="total__resumen"></p>
@@ -133,6 +134,10 @@
     </section>
 
     <section class="card">
+      <div class="luces luces--tarjeta" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
       <details id="personalizar">
         <summary>Ajusta la receta de tu familia</summary>
         <p class="hint">Receta para 50 hallacas. Lo que cambies se guarda en este navegador.</p>

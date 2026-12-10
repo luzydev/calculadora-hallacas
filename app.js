@@ -59,7 +59,7 @@ const INGREDIENTES = {
   vino: { nombre: 'Vino dulce', pasillo: 'bebidas', unidad: 'ml', botellaMl: 750 },
 
   // Envoltura: cada hallaca lleva 1 hoja grande, 1 mediana y 1 faja.
-  hojas: { nombre: 'Hojas de plátano', pasillo: 'envoltura', unidad: 'juego', margen: 0.1 },
+  hojas: { nombre: 'Hojas de hallacas', pasillo: 'envoltura', unidad: 'kg', margen: 0.1 },
   pabilo: { nombre: 'Pabilo', pasillo: 'envoltura', unidad: 'rollo' },
 };
 
@@ -69,7 +69,7 @@ const RECETA_ORIGINAL = {
   res: 2000, cerdo: 1000, gallina: 2500,
   cebolla: 1000, ajoporro: 400, cebollin: 200, ajidulce: 250, ajo: 1, vino: 375,
   pimenton: 1000, aceitunas: 400, pasas: 400, alcaparras: 150, almendras: 75,
-  hojas: 50, pabilo: 1,
+  hojas: 2, pabilo: 1,
 };
 
 const PLURALES = {
@@ -189,8 +189,7 @@ function calcularHallacas(datos, receta, ingredientes = INGREDIENTES) {
       }
 
       if (id === 'hojas') {
-        const n = techoSeguro(cantidad);
-        detalles.push(`${n} grandes, ${n} medianas y ${n} fajas; incluye 10% extra por las que se rompen`);
+        detalles.push('Cada hallaca lleva 1 grande, 1 mediana y 1 faja; incluye 10% extra por las que se rompen');
       }
 
       if (info.paqueteG) {
@@ -300,6 +299,9 @@ function iniciarPagina() {
   }
 
   let cambios = leerJSON(CLAVE_RECETA, {});
+  // Antes las hojas se medían en juegos; ahora son kilos. Un valor viejo
+  // guardado (como 50) no puede ser kilos: se descarta y usa la base nueva.
+  if (cambios.hojas && cambios.hojas > 10) delete cambios.hojas;
   let extras = leerJSON(CLAVE_INGREDIENTES, {});
   const marcados = new Set(leerJSON(CLAVE_MARCADOS, []));
 
